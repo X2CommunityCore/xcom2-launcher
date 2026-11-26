@@ -12,11 +12,10 @@ namespace XCOM2Launcher.Mod
         private static readonly ConcurrentDictionary<long, string> Cache = new ConcurrentDictionary<long, string>();
 
         private static readonly Regex Regexp = new Regex(
-            @"<div class=""detailBox workshopAnnouncement noFooter changeLogCtn"">\s*" +
-            @"<div class=""changelog headline"">\s*(.*?)\s*</div>\s*" +
-            @"(?:<div style=""clear: right""></div>\s*)?" +
-            @"<p id=""[0-9]+"">((?:.|\n)*?)</p>",
-            RegexOptions.Compiled);
+            @"<div class=""changelog headline"">\s*(.*?)\s*</div>" +
+            @"(?:(?!<div class=""detailBox).)*?" +
+            @"<p id=""[0-9]+"">(.*?)</p>",
+            RegexOptions.Singleline | RegexOptions.Compiled);
 
         public static async Task<string> GetChangeLogAsync(long workshopID)
         {
@@ -30,6 +29,7 @@ namespace XCOM2Launcher.Mod
                 using (var client = new WebClient())
                 {
                     var htmlstrip = new Regex("<.*?>", RegexOptions.Compiled);
+                    client.Encoding = Encoding.UTF8; // Ensuring proper encoding for special characters
                     var changelogRaw = await client.DownloadStringTaskAsync("https://steamcommunity.com/sharedfiles/filedetails/changelog/" + workshopID);
 
                     var output = new StringBuilder();
