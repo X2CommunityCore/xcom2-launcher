@@ -2,6 +2,7 @@
 using System.Collections.Concurrent;
 using System.Collections.Generic;
 using System.ComponentModel;
+using System.Diagnostics.Eventing.Reader;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
@@ -149,7 +150,7 @@ namespace XCOM2Launcher.Classes.Mod
             {
                 dsc = Tools.GetRtfEscapedString(dsc);
                 dsc = RegexHelper.BbCodeTagRegex().Replace(dsc, RTFEvaluator);
-                dsc = RegexHelper.LineBreakRegex().Replace(dsc, @"\line ");
+                dsc = RegexHelper.LineBreakRegex().Replace(dsc, @"\par ");
                 return @"{\rtf1\ansi " + dsc + "}";
             }
 
@@ -174,23 +175,25 @@ namespace XCOM2Launcher.Classes.Mod
 
             string output = tag switch
             {
-                "h1" =>      @"{\fs24 \b ",
-                "h2" =>      @"{\fs22 \b ",
-                "h3" =>      @"{\fs20 \b ",
+                "h1" =>      @"{\fs24\b ",
+                "h2" =>      @"{\fs22\b ",
+                "h3" =>      @"{\fs20\b ",
                 "b" =>       @"{\b ",
                 "i" =>       @"{\i ",
                 "u" =>       @"{\ul ",
+                "*" =>       "\u2022 ",
                 "strike" =>  @"{\strike ",
-                "*" =>       @"{\par \bullet }",
-                "list" =>    @"{\par \list ",
-                "/list" =>   @"}",
-                "quote" =>   @"{\cf2 \par \ql \i ",
-                "/quote" =>  @"\cf0 \par }",
+                "spoiler" => @"{\strike ",
+                "quote" =>   @"{\pard\li400\fs16\i ",
+                "code" =>    @"{\pard\li400\fs16 ",
                 _ => "",
             };
 
             if (output != "" && close == "/")
-                output = "}";
+                if (tag == "quote" || tag == "code")
+                    output = @"\par}";
+                else
+                    output = "}";
 
             return output;
         }

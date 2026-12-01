@@ -27,28 +27,32 @@ namespace XCOM2Launcher.Classes.Mod
 
                 var output = new StringBuilder();
 
+                output.AppendLine(@"{\rtf1\ansi\deff0");
+
                 foreach (Match m in RegexHelper.ChangeLogRegex().Matches(changelogRaw))
                 {
-                    var desc = m.Groups[2].Value.Replace("<br>", "\r\n\t");
+                    var desc = m.Groups[2].Value.Replace("<br>", @"\n");
                     desc = WebUtility.HtmlDecode(desc);
                     desc = RegexHelper.HtmlStripRegex().Replace(desc, "").Trim();
 
                     if (desc.Length == 0)
                         desc = "No description.";
+                    else 
+                    {
+                        desc = Tools.GetRtfEscapedString(desc).Replace(@"\\n", @"\par ");
+                    }
 
-                    output.AppendLine(m.Groups[1].Value.Trim());
-                    output.AppendLine("\t" + desc);
-                    output.AppendLine();
+                    output.AppendLine($@"\pard\li0\ul {m.Groups[1].Value.Trim()}\ul0\par\par");
+                    output.AppendLine($@"\pard\li600 {desc}\par\par");
                 }
 
-                Cache.TryAdd(workshopID, output.ToString());
-
-                return output.ToString();
+                output.AppendLine("}");
+                return Cache.GetOrAdd(workshopID, output.ToString());
             }
             catch (HttpRequestException ex)
             {
                 Log.Warn($"Error loading changelog for Workshop Id: {workshopID}", ex);
-                return "An error occurred while loading the changelog.";
+                return @"{\rtf1\ansi\deff0 An error occurred while loading the changelog.}";
             }
         }
     }
