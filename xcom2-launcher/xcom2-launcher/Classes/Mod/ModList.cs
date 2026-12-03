@@ -416,10 +416,10 @@ namespace XCOM2Launcher.Mod
             // Check if mod directory exists
             if (!Directory.Exists(m.Path))
             {
-                Log.Warn($"Hiding mod {m.ID} because the directory {m.Path} no longer exists.");
+                Log.Warn($"Disabling mod {m.ID} because the directory {m.Path} no longer exists.");
                 m.AddState(ModState.NotInstalled);
                 m.AddState(ModState.NotLoaded);
-                m.isHidden = true;
+                m.isActive = false;
                 return false;
             }
 
