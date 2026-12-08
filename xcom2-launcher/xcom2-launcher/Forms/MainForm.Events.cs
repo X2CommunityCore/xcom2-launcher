@@ -454,6 +454,9 @@ namespace XCOM2Launcher.Forms
         {
             if (e.TabPage == export_tab)
                 UpdateExport();
+
+            // Shows SplitView message when mod list is active.
+            labelFillsFreeSpace.Visible = (e.TabPage == modlist_tab) & (IsModInfoExpanded || IsModListExpanded);
         }
 
         private void ExportCheckboxCheckedChanged(object sender, EventArgs e)
@@ -772,30 +775,6 @@ namespace XCOM2Launcher.Forms
             }
         }
 
-        private void modinfo_config_ExpandButton_Click(object sender, EventArgs e)
-        {
-            var layout = modinfo_config_TableLayoutPanel;
-            if (layout.Parent == modinfo_config_tab)
-            {
-                layout.Parent = fillPanel;
-                fillPanel.Visible = true;
-                fillPanel.BringToFront();
-                layout.Dock = DockStyle.Fill;
-                modinfo_config_ExpandButton.Text = "Collapse";
-                toolTip.SetToolTip(modinfo_config_ExpandButton, "Collapse the INI editor to normal size");
-            }
-            else
-            {
-                layout.Parent = modinfo_config_tab;
-                layout.Dock = DockStyle.Fill;
-                layout.BringToFront();
-                fillPanel.Visible = false;
-                fillPanel.SendToBack();
-                modinfo_config_ExpandButton.Text = "Expand";
-                toolTip.SetToolTip(modinfo_config_ExpandButton, "Expand the INI editor to fill the window");
-            }
-        }
-
         private void modinfo_ConfigFCTB_TextChanged(object sender, TextChangedEventArgs e)
         {
             IniLanguage.Process(e);
@@ -878,6 +857,28 @@ namespace XCOM2Launcher.Forms
                 CurrentMod.Note = modInfoNotesText.Text;
                 modlist_ListObjectListView.RefreshObject(CurrentMod);
             }
+        }
+
+        #endregion
+
+        #region Expand/Collapse - SplitView
+
+        private void modinfo_ExpandButton_Click(object sender, EventArgs e)
+        {
+            ToggleModInfoSize();
+        }
+
+        private void modlist_ExpandButton_Click(object sender, EventArgs e)
+        {
+            ToggleModListSize();
+        }
+
+        private void labelFillsFreeSpace_Click(object sender, EventArgs e)
+        {
+            if (IsModListExpanded)
+                ToggleModListSize();
+            else if (IsModInfoExpanded)
+                ToggleModInfoSize();
         }
 
         #endregion

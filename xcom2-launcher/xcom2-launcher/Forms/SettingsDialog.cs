@@ -42,6 +42,7 @@ namespace XCOM2Launcher.Forms
             updateModsOnStartup.Checked = settings.UpdateModsOnStartup;
             onlyUpdateEnabledAndNew.Checked = settings.OnlyUpdateEnabledOrNewModsOnStartup;
             onlyUpdateEnabledAndNew.Enabled = settings.UpdateModsOnStartup;
+            startModlistExpadedCheckbox.Checked = settings.StartModlistExpanded;
             
             foreach (var modPath in settings.ModPaths)
                 modPathsListbox.Items.Add(modPath);
@@ -163,6 +164,7 @@ namespace XCOM2Launcher.Forms
             Settings.HideXcom2Button = hideRunX2Button.Checked;
             Settings.UpdateModsOnStartup = updateModsOnStartup.Checked;
             Settings.OnlyUpdateEnabledOrNewModsOnStartup = onlyUpdateEnabledAndNew.Checked;
+            Settings.StartModlistExpanded = startModlistExpadedCheckbox.Checked;
 
             var newArguments = argumentsTextBox.Text.Split(' ').Where(s => !string.IsNullOrWhiteSpace(s)).Distinct().ToList();
             Settings.ArgumentList = newArguments.AsReadOnly();
