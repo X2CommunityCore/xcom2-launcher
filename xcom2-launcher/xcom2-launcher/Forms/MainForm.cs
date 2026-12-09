@@ -253,18 +253,19 @@ namespace XCOM2Launcher.Forms
 			var showLink = export_workshop_link_checkbox.Checked;
 			var showAllMods = export_all_mods_checkbox.Checked;
 
-			var nameLength = showAllMods ? Mods.All.Max(m => m.Name.Length) : Mods.Active.Max(m => m.Name.Length);
-			var idLength = showAllMods ? Mods.All.Max(m => m.ID.Length) : Mods.Active.Max(m => m.ID.Length);
+			var nameLength = showAllMods ? Mods.All.Max(m => m.Name.Trim().Length) : Mods.Active.Max(m => m.Name.Trim().Length);
+			var idLength = showAllMods ? Mods.All.Max(m => m.ID.Trim().Length) : Mods.Active.Max(m => m.ID.Trim().Length);
             var workshopIDLength = showAllMods ? Mods.All.Max(m => m.WorkshopID.ToString().Length) : Mods.Active.Max(m => m.WorkshopID.ToString().Length);
+            var workshopLinkLength = showAllMods ? Mods.All.Max(m => m.GetWorkshopLink().Length) : Mods.Active.Max(m => m.GetWorkshopLink().Length);
 
 
             foreach (var entry in Mods.Entries.Where(e => e.Value.Entries.Any(m => m.isActive)))
             {
                 List<ModEntry> mods;
-	   //         if (showAllMods)
-		  //          mods = entry.Value.Entries.ToList();
-				//else
-					mods = entry.Value.Entries.Where(m => m.isActive).ToList();
+	            // if (showAllMods)
+		        //   mods = entry.Value.Entries.ToList();
+				// else
+				mods = entry.Value.Entries.Where(m => m.isActive).ToList();
 
                 if (showCategories)
                     str.AppendLine($"{entry.Key} ({mods.Count()}):");
@@ -274,9 +275,9 @@ namespace XCOM2Launcher.Forms
                     if (showCategories)
                         str.Append("\t");
 
-                    str.Append(string.Format("{0,-" + nameLength + "} ", mod.Name));
+                    str.Append(string.Format("{0,-" + nameLength + "} ", mod.Name.Trim()));
                     str.Append("\t");
-                    str.Append(string.Format("{0,-" + idLength + "} ", mod.ID));
+                    str.Append(string.Format("{0,-" + idLength + "} ", mod.ID.Trim()));
                     str.Append("\t");
 
 					// add workshop ID or link
@@ -284,18 +285,20 @@ namespace XCOM2Launcher.Forms
                         str.Append("Unknown");
 
                     else if (showLink)
-                        str.Append(string.Format("{0,-" + workshopIDLength + "} ", mod.GetWorkshopLink()));
-
+                        str.Append(string.Format("{0,-" + workshopLinkLength + "} ", mod.GetWorkshopLink()));
                     else
                         str.Append(string.Format("{0,-" + workshopIDLength + "} ", mod.WorkshopID));
-	                str.Append("\t");
 
-                    str.Append(string.Join(";", mod.Tags));
+                    if (mod.Tags.Any())
+                    {
+                        str.Append("\t");
+                        str.Append(string.Join(";", mod.Tags));
+                    }
 
                     str.AppendLine();
                 }
 
-                if (export_group_checkbox.Checked)
+                if (showCategories)
                     str.AppendLine();
             }
 
