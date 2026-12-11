@@ -12,6 +12,7 @@ using XCOM2Launcher.Mod;
 using XCOM2Launcher.XCOM;
 using JR.Utils.GUI.Forms;
 using XCOM2Launcher.Classes.Mod;
+using XCOM2Launcher.Helper;
 
 namespace XCOM2Launcher.Forms
 {
@@ -669,7 +670,66 @@ namespace XCOM2Launcher.Forms
 
             if (m != null)
             {
-                modinfo_info_DescriptionRichTextBox.Rtf = m.GetDescription(true);
+                // Cached - processed RTF mod description.
+                if (ModInfoCache.DescriptonCache.TryGetValue(m.WorkshopID, out var dsc))
+                {
+                    modinfo_info_DescriptionRichTextBox.Rtf = dsc;
+                    return;
+                }
+
+                if (string.IsNullOrWhiteSpace(m.Description))
+                    dsc = new ModInfo(m.GetModInfoFile()).Description;
+                else
+                    dsc = m.Description;
+
+                // Only process if text has actually BBCode inside (Windows).
+                // Under Wine, text is always converted to RTF to avoid broken CJK chars and symbols.
+                if (Tools.IsRunningUnderWine || RtfConverters.HasBbCode(dsc))
+                {
+                    dsc = RtfConverters.ConvertToRtf(dsc);
+                    if (m.WorkshopID != -1)
+                        ModInfoCache.DescriptonCache.Add(m.WorkshopID, dsc);
+
+                    modinfo_info_DescriptionRichTextBox.Rtf = dsc;
+                }
+                // Mod description is plain text.
+                else
+                    modinfo_info_DescriptionRichTextBox.Text = dsc;
+            }
+        }
+
+        /// <summary>
+        /// Updates the mod readme user interface with the readme file from the provided Mod.
+        /// </summary>
+        /// <param name="m">The desired mod. Use null to clear/reset readme.</param>
+        private void UpdateModReadme(ModEntry m)
+        {
+            modinfo_readme_RichTextBox.Clear();
+
+            if (m != null)
+            {
+                // Cached - processed RTF mod readme.
+                if (ModInfoCache.ReadmeCache.TryGetValue(m.WorkshopID, out var readmeText))
+                {
+                    modinfo_readme_RichTextBox.Rtf = readmeText;
+                    return;
+                }
+
+                readmeText = m.GetReadMe();
+
+                // Only process if text has actually BBCode inside (Windows).
+                // Under Wine, text is always converted to RTF to avoid broken CJK chars and symbols.
+                if (Tools.IsRunningUnderWine || RtfConverters.HasBbCode(readmeText))
+                {
+                    readmeText = RtfConverters.ConvertToRtf(readmeText);
+                    if (m.WorkshopID != -1)
+                        ModInfoCache.ReadmeCache.Add(m.WorkshopID, readmeText);
+
+                    modinfo_readme_RichTextBox.Rtf = readmeText;
+                }
+                // Mod readme is plain text.
+                else
+                    modinfo_readme_RichTextBox.Text = readmeText;
             }
         }
 
@@ -726,7 +786,7 @@ namespace XCOM2Launcher.Forms
             modInfoNotesText.ReadOnly = false;
             UpdateModDescription(m);
             UpdateModChangeLog(m);
-            modinfo_readme_RichTextBox.Text = m.GetReadMe();
+            UpdateModReadme(m);
             modinfo_image_picturebox.ImageLocation = m.Image;
             
             // Init handler for property changes
