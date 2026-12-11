@@ -669,7 +669,6 @@ namespace XCOM2Launcher.Forms
 
             if (m != null)
             {
-                modinfo_info_DescriptionRichTextBox.Font = DefaultFont;
                 modinfo_info_DescriptionRichTextBox.Rtf = m.GetDescription(true);
             }
         }

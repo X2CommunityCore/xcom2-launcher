@@ -256,6 +256,7 @@
             // 
             // main_statusstrip
             // 
+            this.main_statusstrip.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.main_statusstrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.main_statusstrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.status_toolstrip_label,
@@ -272,7 +273,7 @@
             // status_toolstrip_label
             // 
             this.status_toolstrip_label.Name = "status_toolstrip_label";
-            this.status_toolstrip_label.Size = new System.Drawing.Size(42, 17);
+            this.status_toolstrip_label.Size = new System.Drawing.Size(41, 17);
             this.status_toolstrip_label.Text = "Ready.";
             // 
             // progress_toolstrip_progressbar
@@ -285,7 +286,7 @@
             // labelFillsFreeSpace
             // 
             this.labelFillsFreeSpace.Name = "labelFillsFreeSpace";
-            this.labelFillsFreeSpace.Size = new System.Drawing.Size(647, 17);
+            this.labelFillsFreeSpace.Size = new System.Drawing.Size(648, 17);
             this.labelFillsFreeSpace.Spring = true;
             // 
             // appRestartPendingLabel
@@ -300,6 +301,7 @@
             // 
             // main_menustrip
             // 
+            this.main_menustrip.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.main_menustrip.ImageScalingSize = new System.Drawing.Size(20, 20);
             this.main_menustrip.Items.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.runToolStripMenuItem,
@@ -332,13 +334,13 @@
             this.toolStripMenuItem1,
             this.exitToolStripMenuItem});
             this.runToolStripMenuItem.Name = "runToolStripMenuItem";
-            this.runToolStripMenuItem.Size = new System.Drawing.Size(37, 24);
+            this.runToolStripMenuItem.Size = new System.Drawing.Size(35, 24);
             this.runToolStripMenuItem.Text = "&File";
             // 
             // saveToolStripMenuItem
             // 
             this.saveToolStripMenuItem.Name = "saveToolStripMenuItem";
-            this.saveToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
+            this.saveToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
             this.saveToolStripMenuItem.Text = "Save settings";
             this.saveToolStripMenuItem.ToolTipText = "Saves the current settings and updates XCOM configuration \r\nfiles with respect to" +
     " currently active mods and mod folders.";
@@ -346,19 +348,19 @@
             // reloadToolStripMenuItem
             // 
             this.reloadToolStripMenuItem.Name = "reloadToolStripMenuItem";
-            this.reloadToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
+            this.reloadToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
             this.reloadToolStripMenuItem.Text = "Reset settings";
             this.reloadToolStripMenuItem.ToolTipText = "Restores the settings from last manual save or\r\nsince last game launch.";
             // 
             // toolStripSeparator1
             // 
             this.toolStripSeparator1.Name = "toolStripSeparator1";
-            this.toolStripSeparator1.Size = new System.Drawing.Size(203, 6);
+            this.toolStripSeparator1.Size = new System.Drawing.Size(183, 6);
             // 
             // searchForModsToolStripMenuItem
             // 
             this.searchForModsToolStripMenuItem.Name = "searchForModsToolStripMenuItem";
-            this.searchForModsToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
+            this.searchForModsToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
             this.searchForModsToolStripMenuItem.Text = "Search for new mods";
             this.searchForModsToolStripMenuItem.ToolTipText = "Scans all known mod directories for new mods and adds them to the mod list.\r\nThis" +
     " is useful for adding new mods without re-starting AML.";
@@ -366,7 +368,7 @@
             // updateEntriesToolStripMenuItem
             // 
             this.updateEntriesToolStripMenuItem.Name = "updateEntriesToolStripMenuItem";
-            this.updateEntriesToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
+            this.updateEntriesToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
             this.updateEntriesToolStripMenuItem.Text = "Update mod information";
             this.updateEntriesToolStripMenuItem.ToolTipText = "Updates the current state of all mods, by performing some validations \r\nand by re" +
     "questing the latest mod information from the Steam workshop.\r\nThis task is also " +
@@ -375,7 +377,7 @@
             // toolStripSeparator2
             // 
             this.toolStripSeparator2.Name = "toolStripSeparator2";
-            this.toolStripSeparator2.Size = new System.Drawing.Size(203, 6);
+            this.toolStripSeparator2.Size = new System.Drawing.Size(183, 6);
             // 
             // openSpecialFoldersToolStripMenuItem
             // 
@@ -387,43 +389,43 @@
             this.folderToChimeraInstallToolStripMenuItem,
             this.folderToChimeraDataToolStripMenuItem});
             this.openSpecialFoldersToolStripMenuItem.Name = "openSpecialFoldersToolStripMenuItem";
-            this.openSpecialFoldersToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
+            this.openSpecialFoldersToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
             this.openSpecialFoldersToolStripMenuItem.Text = "Open special folder";
             // 
             // folderToAmlToolStripMenuItem
             // 
             this.folderToAmlToolStripMenuItem.Name = "folderToAmlToolStripMenuItem";
-            this.folderToAmlToolStripMenuItem.Size = new System.Drawing.Size(262, 22);
+            this.folderToAmlToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             this.folderToAmlToolStripMenuItem.Text = "AML";
             // 
             // folderToX2InstallToolStripMenuItem
             // 
             this.folderToX2InstallToolStripMenuItem.Name = "folderToX2InstallToolStripMenuItem";
-            this.folderToX2InstallToolStripMenuItem.Size = new System.Drawing.Size(262, 22);
+            this.folderToX2InstallToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             this.folderToX2InstallToolStripMenuItem.Text = "XCOM 2 - Installation";
             // 
             // folderToX2DataToolStripMenuItem
             // 
             this.folderToX2DataToolStripMenuItem.Name = "folderToX2DataToolStripMenuItem";
-            this.folderToX2DataToolStripMenuItem.Size = new System.Drawing.Size(262, 22);
+            this.folderToX2DataToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             this.folderToX2DataToolStripMenuItem.Text = "XCOM 2 - Data";
             // 
             // folderToWotcDataToolStripMenuItem
             // 
             this.folderToWotcDataToolStripMenuItem.Name = "folderToWotcDataToolStripMenuItem";
-            this.folderToWotcDataToolStripMenuItem.Size = new System.Drawing.Size(262, 22);
+            this.folderToWotcDataToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             this.folderToWotcDataToolStripMenuItem.Text = "XCOM 2 WotC - Data";
             // 
             // folderToChimeraInstallToolStripMenuItem
             // 
             this.folderToChimeraInstallToolStripMenuItem.Name = "folderToChimeraInstallToolStripMenuItem";
-            this.folderToChimeraInstallToolStripMenuItem.Size = new System.Drawing.Size(262, 22);
+            this.folderToChimeraInstallToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             this.folderToChimeraInstallToolStripMenuItem.Text = "XCOM Chimera Squad - Installation";
             // 
             // folderToChimeraDataToolStripMenuItem
             // 
             this.folderToChimeraDataToolStripMenuItem.Name = "folderToChimeraDataToolStripMenuItem";
-            this.folderToChimeraDataToolStripMenuItem.Size = new System.Drawing.Size(262, 22);
+            this.folderToChimeraDataToolStripMenuItem.Size = new System.Drawing.Size(239, 22);
             this.folderToChimeraDataToolStripMenuItem.Text = "XCOM Chimera Squad - Data";
             // 
             // openLogFileToolStripMenuItem
@@ -434,42 +436,42 @@
             this.wotcLogFileToolStripMenuItem,
             this.chimeraLogFileToolStripMenuItem});
             this.openLogFileToolStripMenuItem.Name = "openLogFileToolStripMenuItem";
-            this.openLogFileToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
+            this.openLogFileToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
             this.openLogFileToolStripMenuItem.Text = "Open log file";
             // 
             // amlLogFileToolStripMenuItem1
             // 
             this.amlLogFileToolStripMenuItem1.Name = "amlLogFileToolStripMenuItem1";
-            this.amlLogFileToolStripMenuItem1.Size = new System.Drawing.Size(193, 22);
+            this.amlLogFileToolStripMenuItem1.Size = new System.Drawing.Size(180, 22);
             this.amlLogFileToolStripMenuItem1.Text = "AML";
             // 
             // x2LogFileToolStripMenuItem
             // 
             this.x2LogFileToolStripMenuItem.Name = "x2LogFileToolStripMenuItem";
-            this.x2LogFileToolStripMenuItem.Size = new System.Drawing.Size(193, 22);
+            this.x2LogFileToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.x2LogFileToolStripMenuItem.Text = "XCOM 2";
             // 
             // wotcLogFileToolStripMenuItem
             // 
             this.wotcLogFileToolStripMenuItem.Name = "wotcLogFileToolStripMenuItem";
-            this.wotcLogFileToolStripMenuItem.Size = new System.Drawing.Size(193, 22);
+            this.wotcLogFileToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.wotcLogFileToolStripMenuItem.Text = "XCOM 2 WotC";
             // 
             // chimeraLogFileToolStripMenuItem
             // 
             this.chimeraLogFileToolStripMenuItem.Name = "chimeraLogFileToolStripMenuItem";
-            this.chimeraLogFileToolStripMenuItem.Size = new System.Drawing.Size(193, 22);
+            this.chimeraLogFileToolStripMenuItem.Size = new System.Drawing.Size(180, 22);
             this.chimeraLogFileToolStripMenuItem.Text = "XCOM Chimera Squad";
             // 
             // toolStripMenuItem1
             // 
             this.toolStripMenuItem1.Name = "toolStripMenuItem1";
-            this.toolStripMenuItem1.Size = new System.Drawing.Size(203, 6);
+            this.toolStripMenuItem1.Size = new System.Drawing.Size(183, 6);
             // 
             // exitToolStripMenuItem
             // 
             this.exitToolStripMenuItem.Name = "exitToolStripMenuItem";
-            this.exitToolStripMenuItem.Size = new System.Drawing.Size(206, 22);
+            this.exitToolStripMenuItem.Size = new System.Drawing.Size(186, 22);
             this.exitToolStripMenuItem.Text = "Exit";
             // 
             // settingsToolStripMenuItem
@@ -480,7 +482,7 @@
             this.editOptionsToolStripMenuItem,
             this.manageCategoriesToolStripMenuItem});
             this.settingsToolStripMenuItem.Name = "settingsToolStripMenuItem";
-            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(61, 24);
+            this.settingsToolStripMenuItem.Size = new System.Drawing.Size(55, 24);
             this.settingsToolStripMenuItem.Text = "Options";
             // 
             // showHiddenModsToolStripMenuItem
@@ -488,25 +490,25 @@
             this.showHiddenModsToolStripMenuItem.CheckOnClick = true;
             this.showHiddenModsToolStripMenuItem.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text;
             this.showHiddenModsToolStripMenuItem.Name = "showHiddenModsToolStripMenuItem";
-            this.showHiddenModsToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
+            this.showHiddenModsToolStripMenuItem.Size = new System.Drawing.Size(164, 22);
             this.showHiddenModsToolStripMenuItem.Text = "Show hidden mods";
             this.showHiddenModsToolStripMenuItem.ToolTipText = "Show/hide all mods, that are currently set to \"hidden\".";
             // 
             // toolStripSeparator3
             // 
             this.toolStripSeparator3.Name = "toolStripSeparator3";
-            this.toolStripSeparator3.Size = new System.Drawing.Size(173, 6);
+            this.toolStripSeparator3.Size = new System.Drawing.Size(161, 6);
             // 
             // editOptionsToolStripMenuItem
             // 
             this.editOptionsToolStripMenuItem.Name = "editOptionsToolStripMenuItem";
-            this.editOptionsToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
+            this.editOptionsToolStripMenuItem.Size = new System.Drawing.Size(164, 22);
             this.editOptionsToolStripMenuItem.Text = "Settings...";
             // 
             // manageCategoriesToolStripMenuItem
             // 
             this.manageCategoriesToolStripMenuItem.Name = "manageCategoriesToolStripMenuItem";
-            this.manageCategoriesToolStripMenuItem.Size = new System.Drawing.Size(176, 22);
+            this.manageCategoriesToolStripMenuItem.Size = new System.Drawing.Size(164, 22);
             this.manageCategoriesToolStripMenuItem.Text = "Categories...";
             // 
             // toolsToolStripMenuItem
@@ -516,7 +518,7 @@
             this.cleanModsToolStripMenuItem,
             this.resubscribeToModsToolStripMenuItem});
             this.toolsToolStripMenuItem.Name = "toolsToolStripMenuItem";
-            this.toolsToolStripMenuItem.Size = new System.Drawing.Size(46, 24);
+            this.toolsToolStripMenuItem.Size = new System.Drawing.Size(45, 24);
             this.toolsToolStripMenuItem.Text = "Tools";
             // 
             // importActiveModsToolStripMenuItem
@@ -526,13 +528,13 @@
             this.importFromWotCToolStripMenuItem,
             this.importFromChimeraSquadToolStripMenuItem});
             this.importActiveModsToolStripMenuItem.Name = "importActiveModsToolStripMenuItem";
-            this.importActiveModsToolStripMenuItem.Size = new System.Drawing.Size(245, 22);
+            this.importActiveModsToolStripMenuItem.Size = new System.Drawing.Size(226, 22);
             this.importActiveModsToolStripMenuItem.Text = "Import active mods";
             // 
             // importFromXCOM2ToolStripMenuItem
             // 
             this.importFromXCOM2ToolStripMenuItem.Name = "importFromXCOM2ToolStripMenuItem";
-            this.importFromXCOM2ToolStripMenuItem.Size = new System.Drawing.Size(223, 22);
+            this.importFromXCOM2ToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
             this.importFromXCOM2ToolStripMenuItem.Text = "From XCOM 2 config";
             this.importFromXCOM2ToolStripMenuItem.ToolTipText = "Enables all mods in the mods list, that are currently listed \r\nas active in the X" +
     "COM 2 basegame config file.";
@@ -540,7 +542,7 @@
             // importFromWotCToolStripMenuItem
             // 
             this.importFromWotCToolStripMenuItem.Name = "importFromWotCToolStripMenuItem";
-            this.importFromWotCToolStripMenuItem.Size = new System.Drawing.Size(223, 22);
+            this.importFromWotCToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
             this.importFromWotCToolStripMenuItem.Text = "From WotC config";
             this.importFromWotCToolStripMenuItem.ToolTipText = "Enables all mods in the mods list, that are currently listed \r\nas active in the W" +
     "otC config file.";
@@ -548,7 +550,7 @@
             // importFromChimeraSquadToolStripMenuItem
             // 
             this.importFromChimeraSquadToolStripMenuItem.Name = "importFromChimeraSquadToolStripMenuItem";
-            this.importFromChimeraSquadToolStripMenuItem.Size = new System.Drawing.Size(223, 22);
+            this.importFromChimeraSquadToolStripMenuItem.Size = new System.Drawing.Size(204, 22);
             this.importFromChimeraSquadToolStripMenuItem.Text = "From Chimera Squad config";
             this.importFromChimeraSquadToolStripMenuItem.ToolTipText = "Enables all mods in the mods list, that are currently listed \r\nas active in the C" +
     "himera Squad config file.";
@@ -556,13 +558,13 @@
             // cleanModsToolStripMenuItem
             // 
             this.cleanModsToolStripMenuItem.Name = "cleanModsToolStripMenuItem";
-            this.cleanModsToolStripMenuItem.Size = new System.Drawing.Size(245, 22);
+            this.cleanModsToolStripMenuItem.Size = new System.Drawing.Size(226, 22);
             this.cleanModsToolStripMenuItem.Text = "Clean mods...";
             // 
             // resubscribeToModsToolStripMenuItem
             // 
             this.resubscribeToModsToolStripMenuItem.Name = "resubscribeToModsToolStripMenuItem";
-            this.resubscribeToModsToolStripMenuItem.Size = new System.Drawing.Size(245, 22);
+            this.resubscribeToModsToolStripMenuItem.Size = new System.Drawing.Size(226, 22);
             this.resubscribeToModsToolStripMenuItem.Text = "Resubscribe to uninstalled mods";
             this.resubscribeToModsToolStripMenuItem.ToolTipText = "Subscribe to and download all workshop mods, \r\nthat are currently listed in AML, " +
     "but no longer installed.";
@@ -572,7 +574,7 @@
             this.runXCOM2ToolStripMenuItem.BackColor = System.Drawing.SystemColors.Control;
             this.runXCOM2ToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("runXCOM2ToolStripMenuItem.Image")));
             this.runXCOM2ToolStripMenuItem.Name = "runXCOM2ToolStripMenuItem";
-            this.runXCOM2ToolStripMenuItem.Size = new System.Drawing.Size(107, 24);
+            this.runXCOM2ToolStripMenuItem.Size = new System.Drawing.Size(102, 24);
             this.runXCOM2ToolStripMenuItem.Text = "Run &XCOM 2";
             this.runXCOM2ToolStripMenuItem.ToolTipText = "Start XCOM 2 with selected mods";
             // 
@@ -581,7 +583,7 @@
             this.runWarOfTheChosenToolStripMenuItem.BackColor = System.Drawing.SystemColors.Control;
             this.runWarOfTheChosenToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("runWarOfTheChosenToolStripMenuItem.Image")));
             this.runWarOfTheChosenToolStripMenuItem.Name = "runWarOfTheChosenToolStripMenuItem";
-            this.runWarOfTheChosenToolStripMenuItem.Size = new System.Drawing.Size(161, 24);
+            this.runWarOfTheChosenToolStripMenuItem.Size = new System.Drawing.Size(151, 24);
             this.runWarOfTheChosenToolStripMenuItem.Text = "Run War of the Chosen";
             this.runWarOfTheChosenToolStripMenuItem.ToolTipText = "Start WotC with selected mods";
             // 
@@ -589,7 +591,7 @@
             // 
             this.runChallengeModeToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("runChallengeModeToolStripMenuItem.Image")));
             this.runChallengeModeToolStripMenuItem.Name = "runChallengeModeToolStripMenuItem";
-            this.runChallengeModeToolStripMenuItem.Size = new System.Drawing.Size(150, 24);
+            this.runChallengeModeToolStripMenuItem.Size = new System.Drawing.Size(139, 24);
             this.runChallengeModeToolStripMenuItem.Text = "Run Challenge Mode";
             this.runChallengeModeToolStripMenuItem.ToolTipText = "Start WotC without mods and with debug console disabled";
             // 
@@ -604,42 +606,42 @@
             this.amlWikiToolStripMenuItem,
             this.openDiscordToolStripMenuItem});
             this.aboutToolStripMenuItem.Name = "aboutToolStripMenuItem";
-            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(52, 24);
+            this.aboutToolStripMenuItem.Size = new System.Drawing.Size(47, 24);
             this.aboutToolStripMenuItem.Text = "About";
             // 
             // infoToolStripMenuItem
             // 
             this.infoToolStripMenuItem.Name = "infoToolStripMenuItem";
-            this.infoToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.infoToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
             this.infoToolStripMenuItem.Text = "Info...";
             // 
             // checkForUpdatesToolStripMenuItem
             // 
             this.checkForUpdatesToolStripMenuItem.Name = "checkForUpdatesToolStripMenuItem";
-            this.checkForUpdatesToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.checkForUpdatesToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
             this.checkForUpdatesToolStripMenuItem.Text = "Check for updates...";
             // 
             // toolStripSeparator4
             // 
             this.toolStripSeparator4.Name = "toolStripSeparator4";
-            this.toolStripSeparator4.Size = new System.Drawing.Size(186, 6);
+            this.toolStripSeparator4.Size = new System.Drawing.Size(174, 6);
             // 
             // openHomepageToolStripMenuItem
             // 
             this.openHomepageToolStripMenuItem.Name = "openHomepageToolStripMenuItem";
-            this.openHomepageToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.openHomepageToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
             this.openHomepageToolStripMenuItem.Text = "AML Project Page";
             // 
             // amlWikiToolStripMenuItem
             // 
             this.amlWikiToolStripMenuItem.Name = "amlWikiToolStripMenuItem";
-            this.amlWikiToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.amlWikiToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
             this.amlWikiToolStripMenuItem.Text = "AML Wiki";
             // 
             // openDiscordToolStripMenuItem
             // 
             this.openDiscordToolStripMenuItem.Name = "openDiscordToolStripMenuItem";
-            this.openDiscordToolStripMenuItem.Size = new System.Drawing.Size(189, 22);
+            this.openDiscordToolStripMenuItem.Size = new System.Drawing.Size(177, 22);
             this.openDiscordToolStripMenuItem.Text = "AML Discord Channel";
             this.openDiscordToolStripMenuItem.ToolTipText = "Opens a Discord invite link to our channel \r\non the XCOM 2 Modding server.";
             // 
@@ -647,7 +649,7 @@
             // 
             this.runChimeraSquadToolStripMenuItem.Image = ((System.Drawing.Image)(resources.GetObject("runChimeraSquadToolStripMenuItem.Image")));
             this.runChimeraSquadToolStripMenuItem.Name = "runChimeraSquadToolStripMenuItem";
-            this.runChimeraSquadToolStripMenuItem.Size = new System.Drawing.Size(182, 24);
+            this.runChimeraSquadToolStripMenuItem.Size = new System.Drawing.Size(168, 24);
             this.runChimeraSquadToolStripMenuItem.Text = "Run XCOM Chimera Squad";
             this.runChimeraSquadToolStripMenuItem.ToolTipText = "Start XCOM Chimera Squad with selected mods";
             // 
@@ -701,7 +703,7 @@
             // 
             this.horizontal_splitcontainer.Panel2.Controls.Add(this.modinfo_groupbox);
             this.horizontal_splitcontainer.Size = new System.Drawing.Size(970, 656);
-            this.horizontal_splitcontainer.SplitterDistance = 382;
+            this.horizontal_splitcontainer.SplitterDistance = 378;
             this.horizontal_splitcontainer.SplitterWidth = 5;
             this.horizontal_splitcontainer.TabIndex = 5;
             // 
@@ -756,7 +758,7 @@
             this.modlist_ListObjectListView.Location = new System.Drawing.Point(0, 33);
             this.modlist_ListObjectListView.Name = "modlist_ListObjectListView";
             this.modlist_ListObjectListView.ShowItemCountOnGroups = true;
-            this.modlist_ListObjectListView.Size = new System.Drawing.Size(970, 318);
+            this.modlist_ListObjectListView.Size = new System.Drawing.Size(970, 314);
             this.modlist_ListObjectListView.SortGroupItemsByPrimaryColumn = false;
             this.modlist_ListObjectListView.SpaceBetweenGroups = 10;
             this.modlist_ListObjectListView.TabIndex = 0;
@@ -956,7 +958,7 @@
             this.pModsLegend.Controls.Add(this.cFilterNotLoaded);
             this.pModsLegend.Controls.Add(this.cFilterDuplicate);
             this.pModsLegend.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.pModsLegend.Location = new System.Drawing.Point(0, 351);
+            this.pModsLegend.Location = new System.Drawing.Point(0, 347);
             this.pModsLegend.Name = "pModsLegend";
             this.pModsLegend.Size = new System.Drawing.Size(970, 31);
             this.pModsLegend.TabIndex = 5;
@@ -1292,7 +1294,7 @@
             this.modinfo_groupbox.Margin = new System.Windows.Forms.Padding(0);
             this.modinfo_groupbox.Name = "modinfo_groupbox";
             this.modinfo_groupbox.Padding = new System.Windows.Forms.Padding(0);
-            this.modinfo_groupbox.Size = new System.Drawing.Size(970, 269);
+            this.modinfo_groupbox.Size = new System.Drawing.Size(970, 273);
             this.modinfo_groupbox.TabIndex = 3;
             this.modinfo_groupbox.TabStop = false;
             this.modinfo_groupbox.Text = "Mod Info";
@@ -1310,7 +1312,7 @@
             this.tableLayoutPanel3.Name = "tableLayoutPanel3";
             this.tableLayoutPanel3.RowCount = 1;
             this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(970, 256);
+            this.tableLayoutPanel3.Size = new System.Drawing.Size(970, 260);
             this.tableLayoutPanel3.TabIndex = 10;
             // 
             // modinfo_tabcontrol
@@ -1329,7 +1331,7 @@
             this.modinfo_tabcontrol.Margin = new System.Windows.Forms.Padding(0, 0, 2, 2);
             this.modinfo_tabcontrol.Name = "modinfo_tabcontrol";
             this.modinfo_tabcontrol.SelectedIndex = 0;
-            this.modinfo_tabcontrol.Size = new System.Drawing.Size(768, 254);
+            this.modinfo_tabcontrol.Size = new System.Drawing.Size(768, 258);
             this.modinfo_tabcontrol.TabIndex = 9;
             this.modinfo_tabcontrol.Selected += new System.Windows.Forms.TabControlEventHandler(this.ModInfoTabSelected);
             // 
@@ -1348,7 +1350,7 @@
             this.modinfo_details_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_details_tab.Name = "modinfo_details_tab";
             this.modinfo_details_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_details_tab.Size = new System.Drawing.Size(760, 228);
+            this.modinfo_details_tab.Size = new System.Drawing.Size(760, 232);
             this.modinfo_details_tab.TabIndex = 0;
             this.modinfo_details_tab.Text = "Info";
             this.modinfo_details_tab.UseVisualStyleBackColor = true;
@@ -1438,7 +1440,7 @@
             this.modinfo_info_DescriptionRichTextBox.Location = new System.Drawing.Point(96, 58);
             this.modinfo_info_DescriptionRichTextBox.Name = "modinfo_info_DescriptionRichTextBox";
             this.modinfo_info_DescriptionRichTextBox.ReadOnly = true;
-            this.modinfo_info_DescriptionRichTextBox.Size = new System.Drawing.Size(660, 167);
+            this.modinfo_info_DescriptionRichTextBox.Size = new System.Drawing.Size(660, 171);
             this.modinfo_info_DescriptionRichTextBox.TabIndex = 8;
             this.modinfo_info_DescriptionRichTextBox.Text = "";
             this.modinfo_info_DescriptionRichTextBox.LinkClicked += new System.Windows.Forms.LinkClickedEventHandler(this.ControlLinkClicked);
@@ -1448,7 +1450,7 @@
             this.modinfo_notes_tab.Controls.Add(this.modInfoNotesText);
             this.modinfo_notes_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_notes_tab.Name = "modinfo_notes_tab";
-            this.modinfo_notes_tab.Size = new System.Drawing.Size(760, 228);
+            this.modinfo_notes_tab.Size = new System.Drawing.Size(760, 232);
             this.modinfo_notes_tab.TabIndex = 6;
             this.modinfo_notes_tab.Text = "Notes";
             this.modinfo_notes_tab.UseVisualStyleBackColor = true;
@@ -1459,7 +1461,7 @@
             this.modInfoNotesText.EnableAutoDragDrop = true;
             this.modInfoNotesText.Location = new System.Drawing.Point(0, 0);
             this.modInfoNotesText.Name = "modInfoNotesText";
-            this.modInfoNotesText.Size = new System.Drawing.Size(760, 228);
+            this.modInfoNotesText.Size = new System.Drawing.Size(760, 232);
             this.modInfoNotesText.TabIndex = 2;
             this.modInfoNotesText.Text = "";
             this.modInfoNotesText.TextChanged += new System.EventHandler(this.modInfoNotesText_TextChanged);
@@ -1470,7 +1472,7 @@
             this.modinfo_readme_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_readme_tab.Name = "modinfo_readme_tab";
             this.modinfo_readme_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_readme_tab.Size = new System.Drawing.Size(760, 228);
+            this.modinfo_readme_tab.Size = new System.Drawing.Size(760, 232);
             this.modinfo_readme_tab.TabIndex = 1;
             this.modinfo_readme_tab.Text = "ReadMe";
             this.modinfo_readme_tab.UseVisualStyleBackColor = true;
@@ -1495,7 +1497,7 @@
             this.modinfo_inspect_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_inspect_tab.Name = "modinfo_inspect_tab";
             this.modinfo_inspect_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_inspect_tab.Size = new System.Drawing.Size(760, 228);
+            this.modinfo_inspect_tab.Size = new System.Drawing.Size(760, 232);
             this.modinfo_inspect_tab.TabIndex = 2;
             this.modinfo_inspect_tab.Text = "Inspect";
             this.modinfo_inspect_tab.UseVisualStyleBackColor = true;
@@ -1507,7 +1509,7 @@
             this.modinfo_inspect_propertygrid.LineColor = System.Drawing.SystemColors.ControlDark;
             this.modinfo_inspect_propertygrid.Location = new System.Drawing.Point(3, 3);
             this.modinfo_inspect_propertygrid.Name = "modinfo_inspect_propertygrid";
-            this.modinfo_inspect_propertygrid.Size = new System.Drawing.Size(754, 222);
+            this.modinfo_inspect_propertygrid.Size = new System.Drawing.Size(754, 226);
             this.modinfo_inspect_propertygrid.TabIndex = 9;
             this.modinfo_inspect_propertygrid.Layout += new System.Windows.Forms.LayoutEventHandler(this.modinfo_inspect_propertygrid_Layout);
             // 
@@ -1517,7 +1519,7 @@
             this.modinfo_config_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_config_tab.Name = "modinfo_config_tab";
             this.modinfo_config_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_config_tab.Size = new System.Drawing.Size(760, 228);
+            this.modinfo_config_tab.Size = new System.Drawing.Size(760, 232);
             this.modinfo_config_tab.TabIndex = 3;
             this.modinfo_config_tab.Text = "Config";
             this.modinfo_config_tab.UseVisualStyleBackColor = true;
@@ -1540,7 +1542,7 @@
             this.modinfo_config_TableLayoutPanel.RowCount = 2;
             this.modinfo_config_TableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 30F));
             this.modinfo_config_TableLayoutPanel.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.modinfo_config_TableLayoutPanel.Size = new System.Drawing.Size(754, 222);
+            this.modinfo_config_TableLayoutPanel.Size = new System.Drawing.Size(754, 226);
             this.modinfo_config_TableLayoutPanel.TabIndex = 13;
             // 
             // modinfo_ConfigFCTB
@@ -1576,7 +1578,7 @@
             this.modinfo_ConfigFCTB.Paddings = new System.Windows.Forms.Padding(0);
             this.modinfo_ConfigFCTB.SelectionColor = System.Drawing.Color.FromArgb(((int)(((byte)(60)))), ((int)(((byte)(0)))), ((int)(((byte)(0)))), ((int)(((byte)(255)))));
             this.modinfo_ConfigFCTB.ServiceColors = ((FastColoredTextBoxNS.ServiceColors)(resources.GetObject("modinfo_ConfigFCTB.ServiceColors")));
-            this.modinfo_ConfigFCTB.Size = new System.Drawing.Size(750, 190);
+            this.modinfo_ConfigFCTB.Size = new System.Drawing.Size(750, 194);
             this.modinfo_ConfigFCTB.TabIndex = 11;
             this.modinfo_ConfigFCTB.WordWrap = true;
             this.modinfo_ConfigFCTB.Zoom = 100;
@@ -1686,7 +1688,7 @@
             this.modinfo_changelog_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_changelog_tab.Name = "modinfo_changelog_tab";
             this.modinfo_changelog_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_changelog_tab.Size = new System.Drawing.Size(760, 228);
+            this.modinfo_changelog_tab.Size = new System.Drawing.Size(760, 232);
             this.modinfo_changelog_tab.TabIndex = 4;
             this.modinfo_changelog_tab.Text = "Changelog";
             this.modinfo_changelog_tab.UseVisualStyleBackColor = true;
@@ -1698,7 +1700,7 @@
             this.modinfo_changelog_richtextbox.Location = new System.Drawing.Point(3, 3);
             this.modinfo_changelog_richtextbox.Name = "modinfo_changelog_richtextbox";
             this.modinfo_changelog_richtextbox.ReadOnly = true;
-            this.modinfo_changelog_richtextbox.Size = new System.Drawing.Size(754, 222);
+            this.modinfo_changelog_richtextbox.Size = new System.Drawing.Size(754, 226);
             this.modinfo_changelog_richtextbox.TabIndex = 0;
             this.modinfo_changelog_richtextbox.Text = "";
             this.modinfo_changelog_richtextbox.LinkClicked += new System.Windows.Forms.LinkClickedEventHandler(this.ControlLinkClicked);
@@ -1709,7 +1711,7 @@
             this.modinfo_dependencies_tab.Location = new System.Drawing.Point(4, 22);
             this.modinfo_dependencies_tab.Name = "modinfo_dependencies_tab";
             this.modinfo_dependencies_tab.Padding = new System.Windows.Forms.Padding(3);
-            this.modinfo_dependencies_tab.Size = new System.Drawing.Size(760, 228);
+            this.modinfo_dependencies_tab.Size = new System.Drawing.Size(760, 232);
             this.modinfo_dependencies_tab.TabIndex = 5;
             this.modinfo_dependencies_tab.Text = "Dependencies";
             this.modinfo_dependencies_tab.UseVisualStyleBackColor = true;
@@ -1726,7 +1728,7 @@
             this.tableLayoutPanel1.RowCount = 2;
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(754, 222);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(754, 226);
             this.tableLayoutPanel1.TabIndex = 4;
             // 
             // panel4
@@ -1736,7 +1738,7 @@
             this.panel4.Dock = System.Windows.Forms.DockStyle.Fill;
             this.panel4.Location = new System.Drawing.Point(3, 3);
             this.panel4.Name = "panel4";
-            this.panel4.Size = new System.Drawing.Size(748, 105);
+            this.panel4.Size = new System.Drawing.Size(748, 107);
             this.panel4.TabIndex = 1;
             // 
             // olvRequiredMods
@@ -1769,7 +1771,7 @@
             this.olvRequiredMods.Name = "olvRequiredMods";
             this.olvRequiredMods.ShowGroups = false;
             this.olvRequiredMods.ShowItemCountOnGroups = true;
-            this.olvRequiredMods.Size = new System.Drawing.Size(748, 83);
+            this.olvRequiredMods.Size = new System.Drawing.Size(748, 85);
             this.olvRequiredMods.SortGroupItemsByPrimaryColumn = false;
             this.olvRequiredMods.TabIndex = 1;
             this.olvRequiredMods.TintSortColumn = true;
@@ -1866,9 +1868,9 @@
             this.panel5.Controls.Add(this.olvDependentMods);
             this.panel5.Controls.Add(this.label6);
             this.panel5.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel5.Location = new System.Drawing.Point(3, 114);
+            this.panel5.Location = new System.Drawing.Point(3, 116);
             this.panel5.Name = "panel5";
-            this.panel5.Size = new System.Drawing.Size(748, 105);
+            this.panel5.Size = new System.Drawing.Size(748, 107);
             this.panel5.TabIndex = 3;
             // 
             // olvDependentMods
@@ -1899,7 +1901,7 @@
             this.olvDependentMods.Name = "olvDependentMods";
             this.olvDependentMods.ShowGroups = false;
             this.olvDependentMods.ShowItemCountOnGroups = true;
-            this.olvDependentMods.Size = new System.Drawing.Size(748, 87);
+            this.olvDependentMods.Size = new System.Drawing.Size(748, 89);
             this.olvDependentMods.SortGroupItemsByPrimaryColumn = false;
             this.olvDependentMods.TabIndex = 2;
             this.olvDependentMods.TintSortColumn = true;
@@ -1980,7 +1982,7 @@
             this.modinfo_image_picturebox.BackColor = System.Drawing.SystemColors.ControlDarkDark;
             this.modinfo_image_picturebox.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.modinfo_image_picturebox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.modinfo_image_picturebox.Location = new System.Drawing.Point(4, 32);
+            this.modinfo_image_picturebox.Location = new System.Drawing.Point(4, 34);
             this.modinfo_image_picturebox.Name = "modinfo_image_picturebox";
             this.modinfo_image_picturebox.Size = new System.Drawing.Size(192, 192);
             this.modinfo_image_picturebox.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -2119,7 +2121,7 @@
             this.export_richtextbox.BackColor = System.Drawing.SystemColors.ControlLightLight;
             this.export_richtextbox.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.tableLayoutPanel2.SetColumnSpan(this.export_richtextbox, 3);
-            this.export_richtextbox.Font = new System.Drawing.Font("Consolas", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.export_richtextbox.Font = new System.Drawing.Font("Microsoft YaHei", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.export_richtextbox.Location = new System.Drawing.Point(3, 38);
             this.export_richtextbox.Name = "export_richtextbox";
             this.export_richtextbox.ReadOnly = true;

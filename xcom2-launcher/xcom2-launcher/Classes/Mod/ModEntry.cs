@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Newtonsoft.Json;
@@ -156,12 +155,14 @@ namespace XCOM2Launcher.Mod
                 dsc = regexp.Replace(dsc, RTFEvaluator);
                 var replaceLinebreaks = new Regex(@"[\r\n]{1,2}");
                 dsc = replaceLinebreaks.Replace(dsc, @"\line ");
-                return @"{\rtf1\ansi " + dsc + "}";
+                dsc = Tools.ConvertUnicodeToRTF(dsc);
+
+                return dsc;
             }
 
             return dsc;
         }
-
+    
         private string RTFEvaluator(Match match)
         {
             String output;
