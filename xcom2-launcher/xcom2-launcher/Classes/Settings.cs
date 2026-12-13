@@ -105,6 +105,7 @@ namespace XCOM2Launcher
         public bool HideChallengeModeButton { get; set; } = true;
         public bool UpdateModsOnStartup { get; set; } = true;
         public bool OnlyUpdateEnabledOrNewModsOnStartup { get; set; }
+        public bool StartModlistExpanded { get; set; }
         public ModList Mods { get; set; } = new ModList();
         public Dictionary<string, ModTag> Tags { get; set; } = new Dictionary<string, ModTag>();
         public Dictionary<string, WindowSettings> Windows { get; set; } = new Dictionary<string, WindowSettings>();
