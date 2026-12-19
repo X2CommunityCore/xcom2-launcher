@@ -8,7 +8,10 @@ namespace XCOM2Launcher.Helper
     internal static class RtfConverters
     {
         private static readonly Regex BbCodeTagsRegex = new Regex(@"(?<!\\\\)\[(/?)([^\[\]]+)(?<!\\\\)\]");
+        private static readonly Regex BbCodeImageTagRegex = new Regex(@"\[img\](.*?)\[/img\]");
         private static readonly Regex LineBreaksRegex = new Regex(@"(?:\r\n|\r|\n)");
+        private static readonly Regex EmptyBlocksRegex = new Regex(@"(?:\\par\b\s*(\\pard\b)?\s*){3,}");
+
 
         // RTF control chars (\, { and }) need to be escaped.
         internal static string GetEscapedString(string s)
@@ -33,33 +36,79 @@ namespace XCOM2Launcher.Helper
             return s;
         }
 
+        internal static string ReduceEmptyBlocks(string s)
+        {
+            s = EmptyBlocksRegex.Replace(s, @"\par$1\par ");
+            return s;
+        }
+
+        internal static string IgnoreBbCodeImageTags(string s)
+        {
+            s = BbCodeImageTagRegex.Replace(s, "");
+            return s;
+        }
+
         private static string ReplaceBbCodeTag(Match match)
         {
-            String output;
-            if (match.Groups[2].Value.StartsWith("url"))
+            bool isCloseTag = match.Groups[1].Value == "/";
+            string tag = match.Groups[2].Value;
+            string tagLower = tag.ToLower();
+            string output;
+
+            if (tagLower.StartsWith("url"))
             {
-                if (match.Groups[1].Value == "/")
+                if (isCloseTag)
                 {
                     return @"}}}";
                 }
-                else if (match.Groups[2].Value.Length > 3 && match.Groups[2].Value[3] == '=')
+                else if (tag.Length > 3 && tag[3] == '=')
                 {
-                    return @"{\field{\*\fldinst{HYPERLINK """ + match.Groups[2].Value.Substring(4) + @"""}}{\fldrslt{\ul ";
+                    return @"{\field{\*\fldinst{HYPERLINK """ + tag.Substring(4) + @"""}}{\fldrslt{\ul ";
                 }
                 else
                 {
                     return @"{{{";
                 }
             }
-            else
+            if (tagLower.StartsWith("quote=") && !isCloseTag)
             {
-                switch (match.Groups[2].Value)
+                if (tag.Length > 5)
+                    return $@"\pard\par\li400 Originally posted by {{\b {tag.Substring(6)}}}:";
+                else
+                    return @"\pard\par\li400 ";
+            }
+            if (isCloseTag)
+            {
+                switch (tagLower)
+                {
+                    case "code": case "quote":
+                    case "list": case "olist": case "ulist":
+                        output = @"\par\pard ";
+                        break;
+                    case "h1": case "h2": case "h3":
+                    case "b": case "i": case "u":
+                    case "strike": case "spoiler":
+                        output = "}";
+                        break;
+                    case "hr":
+                        output = "";
+                        break;
+                    default:
+                        output = $"[/{tag}]";
+                        break;
+                }
+            }
+            else 
+                switch (tagLower)
                 {
                     case "h1":
-                        output = @"{\fs20 \b ";
+                        output = @"{\fs21\b ";
                         break;
-                    case "strike":
-                        output = @"{\strike ";
+                    case "h2":
+                        output = @"{\fs20\b ";
+                        break;
+                    case "h3":
+                        output = @"{\fs19\b ";
                         break;
                     case "b":
                         output = @"{\b ";
@@ -70,13 +119,29 @@ namespace XCOM2Launcher.Helper
                     case "u":
                         output = @"{\ul ";
                         break;
+                    case "*":
+                        output = @"\bullet ";
+                        break;
+                    case "hr":
+                        output = @"\pard\qc " +
+                                    "-----------------------------------------" +
+                                    "-----------------------------------------" +
+                                    @"\par\pard ";
+                        break;
+                    case "strike": case "spoiler":
+                        output = @"{\strike ";
+                        break;
+                    case "code": case "quote":
+                        output = @"\pard\par\li400 ";
+                        break;
+                    case "list": case "olist": case "ulist":
+                        output = @"\pard\li250\fi-200 ";
+                        break;
                     default:
-                        output = "";
+                        output = $"[{tag}]";
                         break;
                 }
-            }
-            if (output != "" && match.Groups[1].Value == "/")
-                output = "}";
+
             return output;
         }
 
@@ -272,12 +337,14 @@ namespace XCOM2Launcher.Helper
             else
             {
                 s = GetEscapedString(s);
+                s = IgnoreBbCodeImageTags(s); 
                 s = ReplaceBbCodeTags(s);
                 s = ReplaceLinebreaks(s);
+                s = ReduceEmptyBlocks(s);
 
                 if (Tools.IsRunningUnderWine)
                 {
-                    // This are fonts that are available both in Windows and Proton,
+                    // These are fonts that are available both in Windows and Proton,
                     // and support the necessary character sets:
                     //
                     //  f0 = Microsoft Sans Serif - Selected font for Latin characters
@@ -285,7 +352,7 @@ namespace XCOM2Launcher.Helper
                     //  f2 = Malgun Gothic - Selected font for Korean
 
                     RtfHeader = RtfHeader + @"{\fonttbl" +
-                        @"{\f0\fnil\fcharset0 Microsoft Sans Serif}" +
+                        @"{\f0\fnil\fcharset0 Microsoft Sans Serif;}" +
                         @"{\f1\fnil\fcharset134 Microsoft YaHei;}" +
                         @"{\f2\fnil\fcharset129 Malgun Gothic;}}\f0";
 
