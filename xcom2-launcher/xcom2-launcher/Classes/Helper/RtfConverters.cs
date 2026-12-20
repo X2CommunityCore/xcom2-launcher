@@ -12,22 +12,23 @@ namespace XCOM2Launcher.Helper
         private static readonly Regex LineBreaksRegex = new Regex(@"(?:\r\n|\r|\n)");
         private static readonly Regex EmptyBlocksRegex = new Regex(@"(?:\\par\b\s*(\\pard\b)?\s*){3,}");
 
+        #region BBCode
 
-        // RTF control chars (\, { and }) need to be escaped.
-        internal static string GetEscapedString(string s)
+        // Crude but quick BbCode detector.
+        internal static bool HasBbCode(string s)
         {
-            var sb = new StringBuilder();
-
-            foreach (var c in s)
+            if (string.IsNullOrEmpty(s))
             {
-                if (c == '\\' || c == '{' || c == '}')
-                {
-                    sb.Append(@"\" + c);
-                }
-                else sb.Append(c);
+                return false;
             }
 
-            return sb.ToString();
+            // Quick filter for BbCode tags.
+            if (s.IndexOf("[/", StringComparison.Ordinal) == -1)
+            {
+                return false;
+            }
+
+            return true;
         }
 
         internal static string ReplaceLinebreaks(string s)
@@ -57,18 +58,32 @@ namespace XCOM2Launcher.Helper
 
             if (tagLower.StartsWith("url"))
             {
-                if (isCloseTag)
+                if (Tools.IsRunningUnderWine)
                 {
-                    return @"}}}";
-                }
-                else if (tag.Length > 3 && tag[3] == '=')
-                {
-                    return @"{\field{\*\fldinst{HYPERLINK """ + tag.Substring(4) + @"""}}{\fldrslt{\ul ";
+                    if (isCloseTag)
+                    {
+                        return ")}";
+                    }
+                    else if (tag.Length > 3 && tag[3] == '=')
+                    {
+                        return tag.Substring(4) + @" {\i (";
+                    }
+                    else
+                        return "{(" + tag;
                 }
                 else
-                {
-                    return @"{{{";
-                }
+                    if (isCloseTag)
+                    {
+                        return @"}}}";
+                    }
+                    else if (tag.Length > 3 && tag[3] == '=')
+                    {
+                        return @"{\field{\*\fldinst{HYPERLINK """ + tag.Substring(4) + @"""}}{\fldrslt{\ul ";
+                    }
+                    else
+                    {
+                        return @"{{{" + tag;
+                    }
             }
             if (tagLower.StartsWith("quote=") && !isCloseTag)
             {
@@ -149,6 +164,26 @@ namespace XCOM2Launcher.Helper
         {
             s = BbCodeTagsRegex.Replace(s, ReplaceBbCodeTag);
             return s;
+        }
+        #endregion
+
+        #region RTF
+
+        // RTF control chars (\, { and }) need to be escaped.
+        internal static string GetEscapedString(string s)
+        {
+            var sb = new StringBuilder();
+
+            foreach (var c in s)
+            {
+                if (c == '\\' || c == '{' || c == '}')
+                {
+                    sb.Append(@"\" + c);
+                }
+                else sb.Append(c);
+            }
+
+            return sb.ToString();
         }
 
         // In Windows, fallback fonts are seamlessly used for special characters.
@@ -364,23 +399,6 @@ namespace XCOM2Launcher.Helper
 
             return $"{RtfHeader} {s}}}";
         }
-
-        // Crude but quick BbCode detector.
-        internal static bool HasBbCode(string s)
-        {
-            if (string.IsNullOrEmpty(s))
-            {
-                return false;
-            }
-
-            // Quick filter for BbCode tags.
-            if (s.IndexOf("[/", StringComparison.Ordinal) == -1)
-            {
-                return false;
-            }
-
-            return true;
-        }
-
+        #endregion
     }
 }
