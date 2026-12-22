@@ -7,10 +7,14 @@ namespace XCOM2Launcher.Helper
 {
     internal static class RtfConverters
     {
+        #region REGEX
         private static readonly Regex BbCodeTagsRegex = new Regex(@"(?<!\\\\)\[(/?)([^\[\]]+)(?<!\\\\)\]");
         private static readonly Regex BbCodeImageTagRegex = new Regex(@"\[img\](.*?)\[/img\]");
         private static readonly Regex LineBreaksRegex = new Regex(@"(?:\r\n|\r|\n)");
         private static readonly Regex EmptyBlocksRegex = new Regex(@"(?:\\par\b\s*(\\pard\b)?\s*){3,}");
+        private static readonly Regex HtmlTagRegex = new Regex(@"<(/?)([a-zA-Z][a-zA-Z0-9-]*)\b.*?>", RegexOptions.Singleline);
+        private static readonly Regex HtmlHrefRegex = new Regex(@"\bhref\s*=\s*[""']([^""']*)[""']", RegexOptions.IgnoreCase);
+        #endregion
 
         #region BBCode
 
@@ -29,18 +33,6 @@ namespace XCOM2Launcher.Helper
             }
 
             return true;
-        }
-
-        internal static string ReplaceLinebreaks(string s)
-        {
-            s = LineBreaksRegex.Replace(s, @"\par ");
-            return s;
-        }
-
-        internal static string ReduceEmptyBlocks(string s)
-        {
-            s = EmptyBlocksRegex.Replace(s, @"\par$1\par ");
-            return s;
         }
 
         internal static string IgnoreBbCodeImageTags(string s)
@@ -167,6 +159,130 @@ namespace XCOM2Launcher.Helper
         }
         #endregion
 
+        #region HTML
+        // Crude but quick HTML detector.
+        internal static bool HasHtml(string s)
+        {
+            if (string.IsNullOrEmpty(s))
+            {
+                return false;
+            }
+
+            // Quick filter for HTML tags.
+            if (s.IndexOf("</", StringComparison.Ordinal) == -1)
+            {
+                return false;
+            }
+
+            return true;
+        }
+        private static string ReplaceHtmlTag(Match match)
+        {
+            bool isCloseTag = match.Groups[1].Value == "/";
+            string tag = match.Groups[2].Value;
+            string tagLower = tag.ToLower();
+
+            if (tagLower == "a")
+            {
+                var hrefMatch = HtmlHrefRegex.Match(match.Value);
+
+                if (!Tools.IsRunningUnderWine)
+                {
+                    if (isCloseTag) return "}}}";
+
+                    if (hrefMatch.Success)
+                    {
+                        string url = hrefMatch.Groups[1].Value;
+                        return $@"{{\field{{\*\fldinst{{HYPERLINK ""{url}""}}}}{{\fldrslt{{";
+                    }
+
+                    return "{{{<" + tag + ">";
+                }
+                else
+                {
+                    if (isCloseTag) return ")}";
+
+                    if (hrefMatch.Success)
+                    {
+                        string url = hrefMatch.Groups[1].Value;
+                        return url + @" {\i (";
+                    }
+
+                    return "{(" + tag;
+                }
+            }
+
+            string output;
+            if (isCloseTag)
+            {
+                switch (tagLower)
+                {
+                    case "h1":  case "h2":  case "h3":
+                    case "b":   case "i":   case "u":
+                    case "s":   case "strike":
+                        output = @"}";
+                        break;
+                    case "p":   case "li":  case "div":
+                        output = "";
+                        break;
+                    case "ul":  case "ol":
+                        output = @"\par\pard ";
+                        break;
+                    default:
+                        output = $"</{tag}>";
+                        break;
+                }
+            }
+            else 
+                switch (tagLower)
+                {
+                    case "h1":
+                        output = @"{\fs21\b ";
+                        break;
+                    case "h2":
+                        output = @"{\fs20\b ";
+                        break;
+                    case "h3":
+                        output = @"{\fs19\b ";
+                        break;
+                    case "b":
+                        output = @"{\b ";
+                        break;
+                    case "i":
+                        output = @"{\i ";
+                        break;
+                    case "u":
+                        output = @"{\ul ";
+                        break;
+                    case "s": case "strike":
+                        output = @"{\strike ";
+                        break;
+                    case "ul": case "ol":
+                        output = @"\pard\li200\fi-200 ";
+                        break;
+                    case "li":
+                        output = @"\bullet ";
+                        break;
+                    case "br":
+                        output = @"\par ";
+                        break;
+                    case "p":  case "div":
+                        output = "";
+                        break;
+                    default:
+                        output = $"<{tag}>";
+                        break;
+                }
+            return output;
+        }
+
+        internal static string ReplaceHtmlTags (string s)
+        {
+            s = HtmlTagRegex.Replace(s, ReplaceHtmlTag);
+            return s;
+        }
+        #endregion
+
         #region RTF
 
         // RTF control chars (\, { and }) need to be escaped.
@@ -184,6 +300,18 @@ namespace XCOM2Launcher.Helper
             }
 
             return sb.ToString();
+        }
+
+        internal static string ReplaceLinebreaks(string s)
+        {
+            s = LineBreaksRegex.Replace(s, @"\par ");
+            return s;
+        }
+
+        internal static string ReduceEmptyBlocks(string s)
+        {
+            s = EmptyBlocksRegex.Replace(s, @"\par$1\par ");
+            return s;
         }
 
         // In Windows, fallback fonts are seamlessly used for special characters.
@@ -363,7 +491,7 @@ namespace XCOM2Launcher.Helper
             return sb.ToString();
         }
 
-        internal static string ConvertToRtf(string s)
+        internal static string ConvertToRtf(string s, bool isBbCode)
         {
             var RtfHeader = @"{\rtf1\ansi\deff0";
 
@@ -372,8 +500,14 @@ namespace XCOM2Launcher.Helper
             else
             {
                 s = GetEscapedString(s);
-                s = IgnoreBbCodeImageTags(s); 
-                s = ReplaceBbCodeTags(s);
+                if (isBbCode)
+                {
+                    s = IgnoreBbCodeImageTags(s);
+                    s = ReplaceBbCodeTags(s);
+                }
+                else
+                    s = ReplaceHtmlTags(s);
+
                 s = ReplaceLinebreaks(s);
                 s = ReduceEmptyBlocks(s);
 
@@ -400,5 +534,6 @@ namespace XCOM2Launcher.Helper
             return $"{RtfHeader} {s}}}";
         }
         #endregion
+
     }
 }

@@ -636,8 +636,36 @@ namespace XCOM2Launcher.Forms
             if (modinfo_tabcontrol.SelectedTab != modinfo_changelog_tab || m == null)
                 return;
 
+            // Cached changelog versions.
+            if (ModInfoCache.ChangeLogRtfCache.TryGetValue(m.WorkshopID, out var changelogText))
+            {
+                modinfo_changelog_richtextbox.Rtf = changelogText;
+                return;
+            }
+            else if (ModInfoCache.ChangeLogTextCache.TryGetValue(m.WorkshopID, out changelogText))
+            {
+                modinfo_changelog_richtextbox.Text = changelogText;
+                return;
+            }
+
             modinfo_changelog_richtextbox.Text = "Loading...";
-            modinfo_changelog_richtextbox.Text = await ModInfoCache.GetChangeLogAsync(m.WorkshopID);
+            
+            changelogText = await ModInfoCache.GetChangeLogAsync(m.WorkshopID);
+
+            // Only process if text has actually HTML tags inside (Windows).
+            // Under Wine, text is always converted to RTF to avoid broken CJK chars and symbols.
+            if (Tools.IsRunningUnderWine || RtfConverters.HasHtml(changelogText))
+            {
+                changelogText = RtfConverters.ConvertToRtf(changelogText, false);
+                ModInfoCache.ChangeLogRtfCache.TryAdd(m.WorkshopID, changelogText);
+                modinfo_changelog_richtextbox.Rtf = changelogText;
+            }
+            // Mod changelog is plain text.
+            else
+            {
+                modinfo_changelog_richtextbox.Text = changelogText;
+                ModInfoCache.ChangeLogTextCache.TryAdd(m.WorkshopID, changelogText);
+            }
         }
 
         private void ControlLinkClicked(object sender, LinkClickedEventArgs e)

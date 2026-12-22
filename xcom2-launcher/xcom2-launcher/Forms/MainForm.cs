@@ -686,7 +686,7 @@ namespace XCOM2Launcher.Forms
                 // Under Wine, text is always converted to RTF to avoid broken CJK chars and symbols.
                 if (Tools.IsRunningUnderWine || RtfConverters.HasBbCode(dsc))
                 {
-                    dsc = RtfConverters.ConvertToRtf(dsc);
+                    dsc = RtfConverters.ConvertToRtf(dsc, true);
                     if (m.WorkshopID != -1)
                         ModInfoCache.DescriptonCache.Add(m.WorkshopID, dsc);
 
@@ -721,7 +721,7 @@ namespace XCOM2Launcher.Forms
                 // Under Wine, text is always converted to RTF to avoid broken CJK chars and symbols.
                 if (Tools.IsRunningUnderWine || RtfConverters.HasBbCode(readmeText))
                 {
-                    readmeText = RtfConverters.ConvertToRtf(readmeText);
+                    readmeText = RtfConverters.ConvertToRtf(readmeText, true);
                     if (m.WorkshopID != -1)
                         ModInfoCache.ReadmeCache.Add(m.WorkshopID, readmeText);
 
