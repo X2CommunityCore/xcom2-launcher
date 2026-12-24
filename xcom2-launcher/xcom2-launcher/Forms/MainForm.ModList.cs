@@ -1437,15 +1437,18 @@ namespace XCOM2Launcher.Forms
 
         private void ModListSelectionChanged(object sender, EventArgs e)
         {
-            CurrentMod = ModList.SelectedObjects.Count != 1 ? null : ModList.SelectedObject;
+            var selectecMod = ModList.SelectedObjects.Count != 1 ? null : ModList.SelectedObject;
 
-            UpdateModInfo(CurrentMod);
-            
-            if (CurrentMod != null)
+            if (CurrentMod != selectecMod)
             {
-                CurrentMod.RemoveState(ModState.New);
-                modlist_ListObjectListView.EnsureModelVisible(CurrentMod);
-                modlist_ListObjectListView.RefreshObject(CurrentMod);
+                CurrentMod = selectecMod;
+                UpdateModInfo(CurrentMod);
+                if (CurrentMod != null)
+                {
+                    CurrentMod.RemoveState(ModState.New);
+                    modlist_ListObjectListView.EnsureModelVisible(CurrentMod);
+                    modlist_ListObjectListView.RefreshObject(CurrentMod);
+                }
             }
 
             UpdateStateFilterLabels();
