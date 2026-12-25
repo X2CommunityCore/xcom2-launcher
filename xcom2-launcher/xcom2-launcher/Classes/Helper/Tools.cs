@@ -2,6 +2,7 @@
 using System.ComponentModel;
 using System.Diagnostics;
 using System.IO;
+using System.Runtime.InteropServices;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
@@ -87,31 +88,6 @@ namespace XCOM2Launcher.Helper {
             }
         }
 
-        public static string GetRtfEscapedString(string s)
-        {
-            var sb = new StringBuilder();
-            
-            foreach (var c in s)
-            {
-                if(c == '\\' || c == '{' || c == '}')
-                {
-                    // \, { and } are RTF control chars and need to be escaped
-                    sb.Append(@"\" + c);
-                }
-                else if (c <= 0x7f)
-                {
-                    sb.Append(c);
-                }
-                else
-                {
-                    // In RTF, everything char above 7-bit ASCII needs to be escaped
-                    sb.Append("\\u" + Convert.ToUInt32(c) + "?");
-                }
-            }
-
-            return sb.ToString();
-        }
-
         public static bool CompareDirectories(string dir1, string dir2)
         {
             if (dir1 == null || dir2 == null)
@@ -157,5 +133,38 @@ namespace XCOM2Launcher.Helper {
             
             return size;
         }
+
+        #region Wine
+        // Helper used to detect if AML is running under Wine/Proton.
+        [DllImport("kernel32.dll", CharSet = CharSet.Ansi, ExactSpelling = true, SetLastError = true)]
+        private static extern IntPtr GetProcAddress(IntPtr hModule, string procName);
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Auto)]
+        private static extern IntPtr GetModuleHandle(string lpModuleName);
+
+        private static readonly Lazy<bool> _isRunningUnderWine = new Lazy<bool>(() =>
+        {
+            try
+            {
+                IntPtr hModule = GetModuleHandle("ntdll.dll");
+                if (hModule == IntPtr.Zero)
+                {
+                    return false;
+                }
+
+                bool isWine = GetProcAddress(hModule, "wine_get_version") != IntPtr.Zero;
+                if (isWine) Log.Info("Wine/Proton detected.");
+                    Log.Info("Wine/Proton detected.");
+                return isWine;
+            }
+            catch (Exception ex)
+            {
+                Log.Error("Failed to get wine version/status.", ex);
+                return false;
+            }
+        });
+
+        public static bool IsRunningUnderWine => _isRunningUnderWine.Value;
+        #endregion
     }
 }

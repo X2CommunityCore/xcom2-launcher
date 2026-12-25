@@ -5,7 +5,6 @@ using System.ComponentModel;
 using System.IO;
 using System.Linq;
 using System.Text.RegularExpressions;
-using System.Threading;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using Newtonsoft.Json;
@@ -130,85 +129,15 @@ namespace XCOM2Launcher.Mod
             Source = ModSource.SteamWorkshop;
             Name = workshopDetails.m_rgchTitle;
             Description = workshopDetails.m_rgchDescription;
-            Dependencies = workshopDetailsWrapper.Children.Select(x => (long)x).ToList();
-        }
+			Dependencies = workshopDetailsWrapper.Children.Select(x => (long)x).ToList();
+		}
 
-        public Classes.Mod.ModProperty GetProperty()
-        {
-            return new Classes.Mod.ModProperty(this);
-        }
+		public Classes.Mod.ModProperty GetProperty()
+		{
+			return new Classes.Mod.ModProperty(this);
+		}
 
 		#region Mod
-
-		public string GetDescription(bool cleanBbCode = false)
-		{
-            string dsc;
-            
-            if (!string.IsNullOrEmpty(Description))
-                dsc = Description;
-            else
-                dsc = new ModInfo(GetModInfoFile()).Description;
-
-            if (cleanBbCode)
-            {
-                dsc = Tools.GetRtfEscapedString(dsc);
-                var regexp = new Regex(@"(?<!\\\\)\[(/?)(.*?)(?<!\\\\)\]");
-                dsc = regexp.Replace(dsc, RTFEvaluator);
-                var replaceLinebreaks = new Regex(@"[\r\n]{1,2}");
-                dsc = replaceLinebreaks.Replace(dsc, @"\line ");
-                return @"{\rtf1\ansi " + dsc + "}";
-            }
-
-            return dsc;
-        }
-
-        private string RTFEvaluator(Match match)
-        {
-            String output;
-            if (match.Groups[2].Value.StartsWith("url"))
-            {
-                if (match.Groups[1].Value == "/")
-                {
-                    return @"}}}";
-                }
-                else if (match.Groups[2].Value.Length > 3 && match.Groups[2].Value[3] == '=')
-                {
-                    return @"{\field{\*\fldinst{HYPERLINK """ + match.Groups[2].Value.Substring(4) + @"""}}{\fldrslt{\ul ";
-                }
-                else
-                {
-                    return @"{{{";
-                }
-            }
-            else
-            {
-                switch (match.Groups[2].Value)
-                {
-                    case "h1":
-                        output = @"{\fs20 \b ";
-                        break;
-                    case "strike":
-                        output = @"{\strike ";
-                        break;
-                    case "b":
-                        output = @"{\b ";
-                        break;
-                    case "i":
-                        output = @"{\i ";
-                        break;
-                    case "u":
-                        output = @"{\ul ";
-                        break;
-                    default:
-                        output = "";
-                        break;
-                }
-            }
-            if (output != "" && match.Groups[1].Value == "/")
-                output = "}";
-            return output;
-        }
-
         public async Task LoadOverridesAsync()
         {
             await Task.Run(() =>
@@ -450,7 +379,7 @@ namespace XCOM2Launcher.Mod
                 {
                     string readmeText = File.ReadAllText(readmePathTxt);
 
-                    if (readmeText.Contains("You created an XCOM 2 Mod Project!"))
+                    if (String.IsNullOrWhiteSpace(readmeText) || readmeText.Contains("You created an XCOM 2 Mod Project!"))
                     {
                         return "The mod author did not provide additional information.";
                     }
@@ -462,7 +391,7 @@ namespace XCOM2Launcher.Mod
                 {
                     string readmeText = File.ReadAllText(readmePathMd);
 
-                    if (readmeText.Contains("Describe specific features of your mod."))
+                    if (String.IsNullOrWhiteSpace(readmeText) || readmeText.Contains("Describe specific features of your mod."))
                     {
                         return "The mod author did not provide additional information.";
                     }
